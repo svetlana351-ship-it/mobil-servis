@@ -3,6 +3,20 @@
 
 html { color-scheme: dark; }
 
+/* слова всегда целые: никаких переносов */
+body,
+h1, h2, h3, h4,
+p, li, a, button { hyphens: none; -webkit-hyphens: none; }
+
+h1, h2, h3, h4 { overflow-wrap: normal; word-break: normal; }
+
+.s-hero h1 {
+  hyphens: none;
+  -webkit-hyphens: none;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
 /* якоря не прячутся под липкой шапкой */
 section[id] { scroll-margin-top: 84px; }
 
@@ -151,3 +165,60 @@ body.s-lite {
   .s-hero__img img { transition: none; }
   .ms-symptom:hover { transform: none; }
 }
+
+/* телефон: шапка в две строки, кнопки на всю ширину */
+@media (max-width: 560px) {
+  .s-bar {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    gap: 8px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .s-bar__brand {
+    flex: 1 1 100%;
+    font-size: 1rem;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+
+  .s-bar__right {
+    flex: 1 1 100%;
+    display: flex;
+  }
+
+  .s-bar__right .s-btn--sm {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+    white-space: normal;
+    font-size: .9rem;
+    padding: 12px 16px;
+  }
+
+  section[id] { scroll-margin-top: 124px; }
+
+  main .s-btn {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .s-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .s-actions .s-link { align-self: center; }
+
+  .s-contacts__actions {
+    display: grid;
+    gap: 10px;
+  }
+
+  .s-contacts__actions .s-btn { width: 100%; }
+}
+
