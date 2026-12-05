@@ -1,0 +1,153 @@
+/* Дополнения «Мобильного Сервиса»: симптомы, рабочий стол, рамка hero.
+   Палитра и движок не переписываются – только новые блоки и мелкие правки. */
+
+html { color-scheme: dark; }
+
+/* якоря не прячутся под липкой шапкой */
+section[id] { scroll-margin-top: 84px; }
+
+/* пропуск к содержанию с клавиатуры */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  z-index: 100;
+  padding: 12px 18px;
+  background: var(--pz-accent);
+  color: var(--pz-accent-ink);
+  font: 600 .95rem/1 var(--f-text);
+  text-decoration: none;
+  border-radius: 0 0 6px 0;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+.s-btn,
+.s-link,
+.ms-symptom {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: rgb(209 147 82 / .2);
+}
+
+/* фон страницы: графит с тёплым медным свечением сверху и снизу */
+body.s-lite {
+  background:
+    radial-gradient(1100px 780px at 74% -6%, rgb(209 147 82 / .28), transparent 58%),
+    radial-gradient(900px 700px at -6% 104%, rgb(209 147 82 / .14), transparent 62%),
+    linear-gradient(165deg, #0e1215 0%, #1b1f23 38%, #2b2319 70%, #171a1d 100%);
+  background-color: #1b1f23;
+}
+
+/* первый экран: рамка вокруг фото, между фото и рамкой – воздух */
+.s-hero__img {
+  border: 1px solid var(--pz-accent);
+  padding: 10px;
+  background: rgb(37 42 47 / .5);
+}
+
+.s-hero__img img {
+  border: 0;
+  display: block;
+  height: auto;
+  transition: transform .4s cubic-bezier(.2, .7, .3, 1), box-shadow .4s ease;
+}
+
+.s-photos img { height: auto; }
+
+@media (hover: hover) and (pointer: fine) {
+  .s-hero__img img:hover {
+    transform: scale(1.01);
+    box-shadow: 0 20px 42px -24px rgb(0 0 0 / .9);
+  }
+}
+
+@media (max-width: 640px) {
+  .s-hero__img { padding: 7px; }
+}
+
+/* симптомы */
+.ms-symptoms { padding-top: clamp(48px, 7vw, 88px); }
+
+.ms-symptoms__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.ms-symptom {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 22px 24px;
+  border: 1px solid color-mix(in srgb, var(--pz-accent) 45%, transparent);
+  border-radius: var(--r, 6px);
+  background: var(--pz-surface);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.ms-symptom h3 {
+  font-family: var(--f-display);
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--pz-accent);
+  margin: 0;
+}
+
+.ms-symptom p {
+  margin: 0;
+  color: var(--pz-ink-soft);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+
+.ms-symptom:hover,
+.ms-symptom:focus-visible {
+  border-color: var(--pz-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -18px rgb(0 0 0 / .9);
+}
+
+.ms-symptom:focus-visible {
+  outline: 2px solid var(--pz-gold);
+  outline-offset: 3px;
+}
+
+/* рабочий стол: ровная сетка 3×2, подписи на одной линии */
+.ms-desk .s-photos,
+.ms-desk__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* все фотоленты – ровные колонки: подписи на одной линии */
+@media (min-width: 1025px) {
+  .s-photos { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.ms-desk__grid { padding-top: 0; margin-top: 20px; }
+
+.ms-desk .s-photos img { aspect-ratio: 4 / 3; }
+
+/* на планшете и телефоне – по две и по одной */
+@media (max-width: 1024px) {
+  .ms-symptoms__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ms-desk .s-photos,
+  .ms-desk__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 640px) {
+  .ms-symptoms__grid { grid-template-columns: 1fr; }
+  .s-photos,
+  .ms-desk .s-photos,
+  .ms-desk__grid { grid-template-columns: 1fr; }
+  .ms-symptom { padding: 18px 18px 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ms-symptom,
+  .s-hero__img img { transition: none; }
+  .ms-symptom:hover { transform: none; }
+}
